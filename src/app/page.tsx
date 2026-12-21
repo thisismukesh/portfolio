@@ -5,6 +5,7 @@ import { SITE, NOW, EXPERIENCE, PROJECTS, PLACES, GARAGE, type Car, type Place, 
 import { externalLinkProps } from "@/lib/external";
 import { getGithubActivity } from "@/lib/github-activity";
 import { getLastUpdated } from "@/lib/last-updated";
+import { ActivityChart } from "@/components/activity-chart";
 import { CarPhoto } from "@/components/car-photo";
 import { ContactIcons, EmailLink, SocialIcons, type SocialLink } from "@/components/contact-icons";
 import { SfClock } from "@/components/sf-clock";
@@ -106,14 +107,7 @@ export default async function Home() {
         {activity && (
           <Section title="GitHub">
             <a className="activity-link" href={github} {...externalLinkProps(github)}>
-              <div className="activity" aria-hidden="true">
-                {activity.days.map((d) => (
-                  <i key={d.date} data-level={d.level} />
-                ))}
-              </div>
-              <p className="note">
-                <b>{activity.total}</b> contributions in the last year
-              </p>
+              <ActivityChart initial={activity} />
             </a>
           </Section>
         )}

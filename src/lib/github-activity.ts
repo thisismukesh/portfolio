@@ -10,11 +10,13 @@ export type Activity = {
   days: { date: string; level: number }[];
 };
 
-export async function getGithubActivity(): Promise<Activity | null> {
+export async function getGithubActivity(
+  caching: RequestInit = { next: { revalidate: 300 } },
+): Promise<Activity | null> {
   try {
     const res = await fetch(CALENDAR_URL, {
       signal: AbortSignal.timeout(5000),
-      next: { revalidate: 86_400 },
+      ...caching,
     });
     if (!res.ok) throw new Error(`calendar returned ${res.status}`);
     const html = await res.text();
