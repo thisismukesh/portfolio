@@ -253,8 +253,13 @@
     gap: 14px;
   }
   .bar-name {
+    justify-self: start;
     font-weight: 600;
     white-space: nowrap;
+    transition: opacity 0.2s ease;
+  }
+  .bar-name:hover {
+    opacity: 0.75;
   }
   .bar .chip {
     margin: 0;

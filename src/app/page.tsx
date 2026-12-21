@@ -8,6 +8,7 @@ import { getLastUpdated } from "@/lib/last-updated";
 import { ActivityChart } from "@/components/activity-chart";
 import { CarPhoto } from "@/components/car-photo";
 import { ContactIcons, EmailLink, SocialIcons, type SocialLink } from "@/components/contact-icons";
+import { ScrollLink } from "@/components/scroll-link";
 import { SfClock } from "@/components/sf-clock";
 import { PinnedBar } from "@/components/pinned-bar";
 import { ScrollEffects } from "@/components/scroll-effects";
@@ -72,7 +73,7 @@ export default async function Home() {
         </header>
 
         <PinnedBar>
-          <span className="bar-name">{SITE.name}</span>
+          <ScrollLink className="bar-name">{SITE.name}</ScrollLink>
           <SfClock />
           <ContactIcons email={SITE.email} links={socials} />
         </PinnedBar>
@@ -96,7 +97,7 @@ export default async function Home() {
             <b>forward deployed engineer</b> and eventually start my own company.
           </p>
           <p>
-            Tech aside, I love <a href="#garage">cars</a> and spending time with my loved ones.
+            Tech aside, I love <ScrollLink to="garage">cars</ScrollLink> and spending time with my loved ones.
           </p>
         </section>
 
