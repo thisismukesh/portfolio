@@ -2,8 +2,6 @@ import type { PortableTextBlock } from "@portabletext/react";
 
 export type Link = { label: string; href: string } | null;
 
-export type TabId = "current" | "experience" | "projects" | "events";
-
 export type SiteSettings = {
   name: string;
   tagline: string;

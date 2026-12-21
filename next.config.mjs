@@ -5,11 +5,14 @@
 // exempted (separate, looser policy below) because Sanity's embedded
 // Studio uses inline scripts/styles internally and won't load under
 // strict CSP. It's already behind Sanity's own login.
+//
+// React's dev build needs eval() for its debugging tools; production never does.
+const devEval = process.env.NODE_ENV === "development" ? " 'unsafe-eval'" : "";
 const csp = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline' https://va.vercel-scripts.com",
+  `script-src 'self' 'unsafe-inline'${devEval} https://va.vercel-scripts.com`,
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob: https://cdn.sanity.io https://i.scdn.co",
+  "img-src 'self' data: blob: https://cdn.sanity.io https://i.scdn.co https://media.giphy.com",
   "font-src 'self' data:",
   "connect-src 'self' https://1h4duye7.api.sanity.io https://1h4duye7.apicdn.sanity.io",
   "frame-ancestors 'none'",
@@ -68,10 +71,12 @@ const securityHeaders = [
 const nextConfig = {
   reactStrictMode: true,
   images: {
+    qualities: [75, 95],
     remotePatterns: [
       { protocol: "https", hostname: "cdn.sanity.io" },
-      // Spotify album art for the "song of the day" tile.
+      // Spotify album art for the Spotify card.
       { protocol: "https", hostname: "i.scdn.co" },
+      { protocol: "https", hostname: "**.spotifycdn.com" },
     ],
   },
   async headers() {

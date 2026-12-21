@@ -1,44 +1,25 @@
 import type { Metadata } from "next";
-import { Manrope, JetBrains_Mono } from "next/font/google";
-import { getPortfolioContent } from "@/sanity/queries";
+import { Geist, Geist_Mono } from "next/font/google";
+import { SITE } from "@/lib/content";
 import "./globals.css";
 
-const manrope = Manrope({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
-  variable: "--font-manrope",
-  display: "swap",
-});
-
-const jetbrains = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-jetbrains",
-  display: "swap",
-});
+const geist = Geist({ subsets: ["latin"], variable: "--font-geist" });
+const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono" });
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://mukeshsaravanan.dev";
 
-export async function generateMetadata(): Promise<Metadata> {
-  const { settings } = await getPortfolioContent();
-  const title = "Hey, I'm Mukesh!";
-  const description = settings.tagline;
-  return {
-    metadataBase: new URL(SITE_URL),
-    title,
-    description,
-    alternates: { canonical: "/" },
-    openGraph: {
-      type: "website",
-      url: SITE_URL,
-      title,
-      description,
-      siteName: settings.name,
-    },
-    twitter: { card: "summary_large_image", title, description },
-    robots: { index: true, follow: true },
-  };
-}
+const title = SITE.name;
+const description = SITE.description;
+
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  title,
+  description,
+  alternates: { canonical: "/" },
+  openGraph: { type: "website", url: SITE_URL, title, description, siteName: SITE.name },
+  twitter: { card: "summary_large_image", title, description },
+  robots: { index: true, follow: true },
+};
 
 export default function RootLayout({
   children,
@@ -46,8 +27,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${manrope.variable} ${jetbrains.variable}`}>
-      <body className="font-sans antialiased">{children}</body>
+    <html data-scroll-behavior="smooth"
+      lang="en"
+      className={`${geist.variable} ${geistMono.variable}`}
+    >
+      <body className="antialiased">{children}</body>
     </html>
   );
 }

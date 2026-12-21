@@ -30,9 +30,9 @@ export const FALLBACK_CONTENT: PortfolioContent = {
     name: "mukesh saravanan",
     tagline: "software, slowly. brooklyn.",
     links: [
-      { label: "linkedin", href: "https://linkedin.com" },
-      { label: "github", href: "https://github.com" },
-      { label: "twitter", href: "https://x.com" },
+      { label: "linkedin", href: "https://www.linkedin.com/in/thisismukesh" },
+      { label: "github", href: "https://github.com/thisismukesh" },
+      { label: "twitter", href: "https://x.com/isthismukesh" },
     ],
   },
   current: {
